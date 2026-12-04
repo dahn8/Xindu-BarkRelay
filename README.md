@@ -1,147 +1,184 @@
-# 信渡
+# 信渡 BarkRelay
 
-把安卓手机上的**短信**和**微信消息**渡到 iPhone 的 Bark 推送。
+<img src="icon_preview.png" width="96" align="right" alt="信渡图标">
 
-- 纯原生 Android 应用，Java 编写，**零第三方依赖**，APK 约 180KB（大头是多密度图标资源）
-- 短信走「系统广播 + 信息 App 通知」双链路，微信走通知监听，都不需要 root
-- 内置前台常驻服务 + 开机自启 + 定时看门狗，尽量避免后台被清理
+把安卓手机上的**短信**和**应用通知**（微信、QQ 等）渡到 iPhone 的 [Bark](https://github.com/Finb/Bark) 推送。
 
-## 目录结构
+给同时用安卓主力机 + iPhone 的人：验证码、微信消息不用两台手机来回看。
+
+`Android 7.0+` · `3.10.0 (39)` · `纯 Java · 零第三方依赖` · `release 包约 470 KB`
+
+---
+
+## 它做什么
+
+- **短信**：系统广播 + 「信息」App 通知双链路，两条都推、自动去重，ROM 拦广播时靠通知兜底
+- **通知**：监听通知栏，按应用白名单转发，不 root、不 hook、不读聊天数据库
+- **保活**：前台常驻服务 + 开机自启 + 30 分钟一次的系统 Job 看门狗
+- **自检**：状态页把权限、广播、推送的实时情况摊开，出问题能一眼看出卡在哪一环
+- **界面**：单 Activity 底部四页导航，8 套色系 × 明暗共 16 套主题
+
+## 工作原理
 
 ```
-BarkRelay/
-├── app/
-│   ├── build.gradle
-│   └── src/main/
-│       ├── AndroidManifest.xml
-│       ├── java/com/dahn/barkrelay/
-│       │   ├── MainActivity.java              主界面：底部导航四个页面（状态 / 范围 / 连接 / 设置）
-│       │   ├── ThemeUtil.java                 主题选择（8 个色系 × 明暗 = 16 套）
-│       │   ├── OtherActivity.java             设置 → 其他：「关于」与协议、清单入口
-│       │   ├── DocActivity.java               协议与清单全文页
-│       │   ├── SettingsActivity.java          旧版二级页，已无入口（保留历史代码）
-│       │   ├── AppPickerActivity.java         旧版二级页，已无入口（保留历史代码）
-│       │   ├── Config.java                    配置读写
-│       │   ├── BarkPusher.java                推送 HTTP 客户端
-│       │   ├── SmsRelayReceiver.java          短信广播接收
-│       │   ├── WeChatNotificationListener.java 通知监听（短信兜底 + 白名单应用）
-│       │   ├── KeepAliveService.java          前台常驻服务
-│       │   ├── WatchdogJobService.java        定时看门狗
-│       │   └── BootReceiver.java              开机自启
-│       └── res/                               布局、图标与资源；raw/ 下是四份条款文档明文
-├── tools/make_icons.py                        从 icon_src.png 合成各密度图标的脚本
-├── build.gradle
-├── settings.gradle
-└── gradle.properties
+短信 ──SMS_RECEIVED 广播(priority=MAX)──┐
+                                        │
+「信息」App 的通知 ────────────────────┤
+                                        ├─→ 正文归一化去重 ─→ BarkPusher ─┬→ {服务器}/push
+其他应用通知 ──NotificationListener───┘       10 分钟 / 6 条            └→ 失败重试 1 次
+                                                     │
+                                              Bark 服务器 ──APNs──→ iPhone
 ```
 
-## 装到手机上的步骤
+两条短信链路的正文不保证逐字相同（通知常带「张三:」前缀、会折叠换行、加 `[标签]`），所以去重前先做归一化：去空白、去开头标签、去发送者前缀。
 
-1. 把 APK 传到安卓手机安装（需要允许「安装未知来源应用」）。
-2. 首次打开会先弹隐私与安全确认，读完点「同意并继续」才会进入主界面（不同意会直接退出）。
-3. 进「状态」页（底部第一个），把没变绿的几项依次处理：
-   - **短信权限**（点「去授权」，系统弹窗允许）
-   - **通知使用权**（点「去开启」，在列表里找到「信渡」并打开）
-   - **电池优化白名单**（点「去设置」，选择「允许」）
-4. 进「连接」页，填 **服务器地址**（默认 `https://api.day.app`，自建就填自己的域名）和 **Device Key**（iPhone 的 Bark 首页示例链接里域名后面那一段），点「发送测试推送」验证通路。
-5. 进「范围」页，勾选需要转发通知的应用（列出本机已安装的全部应用，可搜索），短信单独一行开关。
-6. 「设置」页里可切浅色 / 深色 / 跟随系统，以及 8 种主题色；「其他」里是版本信息与四份条款文档。
-7. 常驻服务默认已开启；Android 13 及以上建议顺手给通知权限，否则常驻通知不可见（不影响转发）。
+## 安装
 
-## 保活是怎么做的
+1. 下载 APK 传到手机安装（需允许「安装未知来源应用」）
+2. 首次启动会先弹隐私与安全确认，读完点「同意并继续」才会进主界面
+3. 按下面四步把「状态」页的几项弄绿
+
+## 首次配置
+
+进「状态」页（底部第一页），没变绿的项依次处理：
+
+| 项目 | 操作 |
+| --- | --- |
+| 短信权限 | 点「去授权」→ 系统弹窗允许 |
+| 通知使用权 | 点「去开启」→ 在列表里找到「信渡」并打开 |
+| 电池优化白名单 | 点「去设置」→ 选择「允许」 |
+| 通知权限（Android 13+） | 建议顺手给，否则常驻通知不可见（不影响转发） |
+
+然后：
+
+1. **连接页**：填**服务器地址**（默认 `https://api.day.app`，自建填自己域名）和 **Device Key**（iPhone 上 Bark 首页示例链接里域名后面那一段），点「发送测试推送」验证通路
+2. **范围页**：勾选要转发通知的应用（列出本机已安装应用，可搜索），短信单独一行开关
+3. **设置页**：浅色 / 深色 / 跟随系统，8 种主题色；「其他」里是版本信息与四份条款文档
+
+## 权限说明
+
+APK 只申请这 8 项，没有一项用于采集数据：
+
+| 权限 | 用途 |
+| --- | --- |
+| `INTERNET` | 把消息 POST 到你自己配置的 Bark 服务器 |
+| `ACCESS_NETWORK_STATE` | 判断当前有没有网，没网时给出对应提示 |
+| `RECEIVE_SMS` | 接收短信广播 |
+| `RECEIVE_BOOT_COMPLETED` | 重启后自动恢复常驻服务 |
+| `FOREGROUND_SERVICE` + `FOREGROUND_SERVICE_SPECIAL_USE` | 前台常驻服务 |
+| `POST_NOTIFICATIONS` | 显示常驻通知与推送结果 |
+| `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS` | 引导加入电池优化白名单 |
+| `QUERY_ALL_PACKAGES` | 「范围」页要列出全部已安装应用供勾选 |
+
+应用内没有统计、没有崩溃上报、没有广告 SDK，也不申请通讯录、存储、定位、相机、麦克风。
+
+## 保活机制与厂商放行
 
 | 手段 | 作用 |
 | --- | --- |
-| 前台常驻服务（`specialUse` 类型） | 把进程优先级提到前台级别，普通后台清理不会优先挑它 |
-| 开机自启（`BOOT_COMPLETED`） | 重启手机后自动恢复常驻服务，不需要手动打开 App |
-| JobScheduler 15 分钟看门狗 | 服务心跳超过 30 分钟没更新就尝试重新拉起 |
-| 电池优化白名单 | 避免进入 Doze 后被限制唤醒 |
+| 前台常驻服务（`specialUse`） | 把进程提到前台优先级，普通后台清理不会优先挑它 |
+| `START_STICKY` | 服务被系统回收后由系统尝试重建 |
+| 开机自启（`BOOT_COMPLETED`） | 重启手机后自动恢复，不用手动开 App |
+| JobScheduler 看门狗（30 分钟，`setPersisted`） | 发现常驻服务不在就直接拉起来 |
+| 电池优化白名单 | 避免进 Doze 后被限制唤醒 |
 | 通知栏「停止」按钮 | 想关掉保活时不用进 App |
 
-**说清楚边界**：非 root、非系统签名的应用做不到「绝对杀不死」。国产 ROM 的省电策略、`onebooster` 之类的清理工具会绕过上述机制直接杀进程。要拉到这类应用的存活上限，还得在系统里手动放行：
+**说清楚边界**：非 root、非系统签名的应用做不到「绝对杀不死」。国产 ROM 的省电策略、`onebooster` 这类清理工具会绕过上述机制直接杀进程。要拉到存活上限，还得在系统里手动放行：
 
-- **小米 / 澎湃**：应用管理 → Bark 转发 → 打开「自启动」，省电策略设为「无限制」；最近任务里下拉把这个卡片锁住
-- **华为 / HarmonyOS**：应用启动管理 → Bark 转发 → 关闭自动管理，改为「手动管理」，允许自启动、关联启动、后台活动
-- **OPPO / ColorOS**：电池 → 应用耗电管理 → Bark 转发 → 允许后台运行、允许自启动
+- **小米 / 澎湃**：应用管理 → 信渡 → 打开「自启动」，省电策略设为「无限制」；最近任务里下拉把这个卡片锁住
+- **华为 / HarmonyOS**：应用启动管理 → 信渡 → 关闭自动管理，改为「手动管理」，允许自启动、关联启动、后台活动
+- **OPPO / ColorOS**：电池 → 应用耗电管理 → 信渡 → 允许后台运行、允许自启动
 - **vivo / OriginOS**：电池 → 后台高耗电 → 允许；i 管家 → 自启动管理里放行
 - **三星**：电池 → 后台使用限制 → 把本应用加入「永不休眠」
 
-APK 里「打开系统应用设置」按钮可以直接跳到本应用的应用详情页，省得自己找。
+App 里的「打开系统应用设置」按钮可直接跳到本应用详情页。
 
-## 推送失败怎么排查
+## 排错
 
-设置页底部那行「最近一次推送」会直接写出原因，对照下表：
+### 推送失败
+
+设置页底部那行「最近一次推送」会直接写出原因：
 
 | 提示 | 真实原因 | 处理 |
 | --- | --- | --- |
 | `Device Key 无效` | 服务端数据库里查不到这个 key | 回 iPhone 的 Bark 首页重新复制；换手机、重装 Bark 后 key 会变 |
 | `iPhone 端还没注册推送` | APNs token 没上报到服务器 | 在 iPhone 上打开一次 Bark，确认通知权限是开的 |
 | `找不到服务器域名` | 地址写错，或手机没联网 | 服务器地址保持 `https://api.day.app`；确认能上网 |
-| `连不上 Bark 服务器` / `连接 Bark 超时` | 网络、代理或防火墙拦了 HTTPS | 换 Wi-Fi 或流量再试，关掉 VPN/代理 |
+| `连不上 Bark 服务器` / `连接 Bark 超时` | 网络、代理或防火墙拦了 HTTPS | 换 Wi-Fi 或流量再试，关掉 VPN / 代理 |
 | `HTTPS 证书校验失败` | 自建服务器证书不被信任 | 换成有效证书；内网测试可临时用 `http://` |
 | `地址不对(404)` | 服务器地址里多贴了 `/push` | 只填到域名，`/push` 由 App 自己拼 |
 | `还没填 Device Key` | 输入框是空的 | 填上 key 再点测试 |
 
-v1.1 起会自动纠正三类手工输入错误：key 里夹带的空格换行、地址漏写 `https://`、地址末尾多贴的 `/push`。
+App 会自动纠正三类手工输入错误：key 里夹带的空格换行、地址漏写 `https://`、地址末尾多贴的 `/push`。
 
-如果上表都对不上，把「最近一次推送」那行完整文字发我，里面带了 HTTP 状态码和服务端原始消息，能直接定位。
+400 / 401 / 404 这类参数错误不重试（重试也不会有变化）；网络类错误自动重试 1 次。
 
-## 短信收不到怎么排查
+### 短信收不到
 
 设置页有一行「短信广播：最近 xx 收到 / 从未收到」，它是判断分叉点的关键：
 
 | 现象 | 含义 | 处理 |
 | --- | --- | --- |
-| 显示「从未收到」+ iPhone 也没推送 | `SMS_RECEIVED` 广播没到本应用，同时「信息」App 的通知也没抓到 | 检查短信权限是否授予；检查「信息」App 是否允许通知；小米/华为还要在安全中心里关掉「验证码保护」类拦截 |
-| 显示「最近 xx 收到」+ iPhone 收到了 | 广播链路完全正常 | 无需处理 |
-| 显示「从未收到」+ iPhone 收到了 | 广播被 ROM 拦了，走的是通知兜底 | 预期行为，可忽略 |
-| 显示「最近 xx 收到」+ iPhone 没收到 | 广播到了但推送失败 | 看上面「最近一次推送」的报错 |
+| 「从未收到」+ iPhone 也没推送 | 广播没到本应用，「信息」App 的通知也没抓到 | 检查短信权限；检查「信息」App 是否允许通知；小米 / 华为还要关掉安全中心里的「验证码保护」类拦截 |
+| 「最近 xx 收到」+ iPhone 收到了 | 两条链路都正常 | 无需处理 |
+| 「从未收到」+ iPhone 收到了 | 广播被 ROM 拦了，走的是通知兜底 | 预期行为，可忽略 |
+| 「最近 xx 收到」+ iPhone 没收到 | 广播到了但推送失败 | 看上一节「最近一次推送」 |
 
-v1.3 起短信走双链路：`android.provider.Telephony.SMS_RECEIVED` 广播（priority 2147483647）+ 「信息」App 通知，两条都推到 Bark，按正文 20 秒内去重。
+为什么需要通知兜底：Android 上只有**默认短信应用**才保证拿到 `SMS_RECEIVED`，部分 ROM 干脆只发给系统自带应用；RCS / 5G 消息则完全不走这条广播。这些情况下通知栏仍会有短信通知，监听通知能把漏掉的补回来。
 
-为什么需要兜底：Android 上只有**默认短信应用**才保证拿到 `SMS_RECEIVED`，部分 ROM 干脆只发给系统自带应用；而 RCS / 5G 消息完全不走这条广播。这两种情况下通知栏仍然会有短信通知，所以监听通知能把漏掉的补回来。
+## 已知限制
 
-## 已知限制（这些是安卓机制决定的，不是 bug）
+这些都是安卓机制决定的，不是 bug：
 
-1. **所有应用都只能读通知栏**。手机亮屏且正停在那个应用的聊天/消息界面时，它不产生通知，这条消息就抓不到（微信尤其明显）。通知被系统合并成「N 条新消息」时，正文只有摘要。要拿到完整内容只能 root + hook，代价和风险都高得多。
+1. **只能读通知栏**。手机亮屏且正停在那个应用的聊天界面时，它不产生通知，这条消息就抓不到（微信尤其明显）。通知被合并成「N 条新消息」时，正文只有摘要。要拿完整内容只能 root + hook。
 2. **群消息**标题是群名，正文里带发送者前缀，这是微信通知本身的格式。
-3. **短信**在部分 ROM 上会被「验证码保护」「短信拦截」类功能拦掉。v1.3 起短信有两条链路：`SMS_RECEIVED` 广播 + 「信息」App 的通知，广播被拦时由通知补上，两者按正文做 20 秒去重，不会推两次。
-4. **RCS / 5G 消息**不走 `SMS_RECEIVED`（该广播只承载传统 SMS），只能靠「信息」App 的通知转发，内容取决于通知栏暴露了什么。
-5. **推送延迟**取决于 Bark 服务器与苹果推送，通常 1-3 秒。
-6. **`level` 默认 `timeSensitive`**，可在 iPhone 上穿透专注模式；iOS 15 以下会退化成普通通知。
-7. 转发内容会完整经过公网：Bark 官方服务器能看到明文。介意的话自建 Bark（[Finb/Bark](https://github.com/Finb/Bark)），本 App 的「服务器地址」支持填自建域名。
+3. **短信会被 ROM 拦截**。「验证码保护」「短信拦截」类功能会掐掉广播，此时靠「信息」App 的通知兜底，两条链路按正文去重，不会推两次。
+4. **RCS / 5G 消息**不走 `SMS_RECEIVED`（该广播只承载传统 SMS），只能靠「信息」App 的通知，内容取决于通知栏暴露了什么。
+5. **Android 15 起验证码通知会被涂黑**。系统会对识别出 OTP 的通知做脱敏，第三方通知监听读不到原文——这是系统对所有应用生效的保护。
+6. **Android 17 起含 OTP 的短信广播会延迟 3 小时**。非默认短信应用（包括本应用）在延迟结束前收不到，同样对所有应用生效，与 targetSdk 无关。
+7. **推送延迟**取决于 Bark 服务器与苹果推送，通常 1–3 秒。
+8. **`level` 固定 `timeSensitive`**，可在 iPhone 上穿透专注模式；iOS 15 以下会退化成普通通知。
 
-## 推送接口
+## 隐私
 
-每条消息都以 JSON POST 到 `{服务器地址}/push`：
+- 消息只发到**你在设置里填的 Bark 服务器**，不经过任何第三方中转；用官方 `api.day.app` 时，服务端能看到明文
+- 在意的话自建 Bark（[Finb/Bark](https://github.com/Finb/Bark)），「服务器地址」支持填自建域名
+- 配置只存本机 `SharedPreferences`，没有账号体系，没有云端同步
+- App 内不含统计、崩溃上报、广告
+
+## 推送协议
+
+每条消息以 JSON POST 到 `{服务器地址}/push`：
 
 ```json
 {
   "device_key": "xxx",
   "title": "短信 · 10086",
   "body": "您本月流量已使用 80%",
-  "group": "手机转发",
   "level": "timeSensitive",
   "isArchive": 1
 }
 ```
 
-失败会自动重试一次，结果记录在设置页底部「最近一次推送」。
+- 标题格式：短信是 `短信 · 发送者`，通知是 `应用名 · 通知标题`
+- `group` 由「连接」页的分组输入框填写，留空时不带该字段
+- `isArchive` 固定为 1，服务端留存历史
+- `level` 固定 `timeSensitive`，可穿透 iOS 专注模式
 
-## 自己编译
+## 编译
 
-需要 JDK 17 + Android SDK（platform 34、build-tools 34.0.0），用 Android Studio 直接打开工程，或命令行：
+需要 JDK 17 + Android SDK（platform 34、build-tools 34.0.0），用 Android Studio 直接打开，或命令行：
 
 ```bash
-gradle assembleDebug     # 产物在 app/build/outputs/apk/debug/
-gradle assembleRelease   # 产物在 app/build/outputs/apk/release/
+./gradlew assembleDebug     # 产物在 app/build/outputs/apk/debug/
+./gradlew assembleRelease   # 产物在 app/build/outputs/apk/release/
 ```
 
-`settings.gradle` 里已配好阿里云 Maven 镜像，国内拉依赖不用代理。
+`settings.gradle` 已配好阿里云 Maven 镜像，国内拉依赖不用代理。工程零第三方依赖，首次编译只需要 AGP 本身。
 
 ### 签名
 
-release 包默认用工程根目录的 `keystore.properties` 里的固定密钥签名，文件内容：
+release 包默认用工程根目录 `keystore.properties` 指定的固定密钥签名：
 
 ```properties
 storeFile=barkrelay-release.jks
@@ -150,4 +187,42 @@ keyAlias=barkrelay
 keyPassword=你的密码
 ```
 
-`barkrelay-release.jks` 和 `keystore.properties` 都已写进 `.gitignore`，不会进仓库，**需要自己私下备份**——丢了就没法给已装的机器做覆盖升级了。没有这两个文件时，release 会自动退回 debug 签名，照样能编出包。
+`barkrelay-release.jks` 与 `keystore.properties` 都在 `.gitignore` 里，不会进仓库，**需要自己私下备份**——丢了就没法给已装的机器做覆盖升级。缺这两个文件时，release 会自动退回 debug 签名，照样能编出包。
+
+出下一个版本时记得把 `versionCode` 加 1，否则装不上。
+
+### 为什么 targetSdk 停在 34
+
+Android 15 起，targetSdk 35 的应用会被强制边到边显示，状态栏与手势条的避让要整个重做（`WindowInsets` 适配）。当前界面是按 34 的窗口模型排的，所以先停在 34，不去动一套能用的布局。
+
+## 目录结构
+
+```
+BarkRelay/
+├── app/src/main/
+│   ├── AndroidManifest.xml
+│   ├── java/com/dahn/barkrelay/
+│   │   ├── MainActivity.java               主界面：底部导航四页（状态 / 范围 / 连接 / 设置）
+│   │   ├── ThemeUtil.java                  主题（8 色系 × 明暗）
+│   │   ├── Config.java                     配置读写 + 正文去重
+│   │   ├── BarkPusher.java                 推送 HTTP 客户端
+│   │   ├── SmsRelayReceiver.java           短信广播接收
+│   │   ├── WeChatNotificationListener.java 通知监听（短信兜底 + 应用白名单）
+│   │   ├── KeepAliveService.java           前台常驻服务
+│   │   ├── WatchdogJobService.java         30 分钟看门狗
+│   │   ├── BootReceiver.java               开机自启
+│   │   ├── OtherActivity.java              「其他」页
+│   │   ├── DocActivity.java                协议与清单全文
+│   │   ├── SettingsActivity.java           旧版二级页，已无入口
+│   │   └── AppPickerActivity.java          旧版二级页，已无入口
+│   └── res/                                布局、图标与资源；raw/ 下是条款文档明文
+├── tools/make_icons.py                     从 icon_src.png 合成各密度图标
+├── build.gradle / settings.gradle / gradle.properties
+└── gradlew, gradle/wrapper/
+```
+
+## 说明
+
+个人自用工具，按自己的需求长出来的，界面和文案都带着使用痕迹。代码不保证符合任何规范，但每一条「为什么这么写」基本都对应一个真实踩过的坑。
+
+欢迎提 issue 讲你遇到的 ROM 差异——国产 ROM 的短信与后台行为差异极大，多一份样本就少一个坑。
