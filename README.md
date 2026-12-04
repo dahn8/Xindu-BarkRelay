@@ -134,7 +134,20 @@ v1.3 起短信走双链路：`android.provider.Telephony.SMS_RECEIVED` 广播（
 
 ```bash
 gradle assembleDebug     # 产物在 app/build/outputs/apk/debug/
-gradle assembleRelease   # release 已配置 debug 签名，方便直接安装
+gradle assembleRelease   # 产物在 app/build/outputs/apk/release/
 ```
 
 `settings.gradle` 里已配好阿里云 Maven 镜像，国内拉依赖不用代理。
+
+### 签名
+
+release 包默认用工程根目录的 `keystore.properties` 里的固定密钥签名，文件内容：
+
+```properties
+storeFile=barkrelay-release.jks
+storePassword=你的密码
+keyAlias=barkrelay
+keyPassword=你的密码
+```
+
+`barkrelay-release.jks` 和 `keystore.properties` 都已写进 `.gitignore`，不会进仓库，**需要自己私下备份**——丢了就没法给已装的机器做覆盖升级了。没有这两个文件时，release 会自动退回 debug 签名，照样能编出包。
