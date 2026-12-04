@@ -1,5 +1,7 @@
 # 信渡 BarkRelay
 
+[![Build APK](https://github.com/dahn8/Xindu-BarkRelay/actions/workflows/build.yml/badge.svg)](https://github.com/dahn8/Xindu-BarkRelay/actions/workflows/build.yml)
+
 <img src="icon_preview.png" width="96" align="right" alt="信渡图标">
 
 把安卓手机上的**短信**和**应用通知**（微信、QQ 等）渡到 iPhone 的 [Bark](https://github.com/Finb/Bark) 推送。
