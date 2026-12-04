@@ -25,13 +25,19 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 安装 Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: 安装 platform 34 与 build-tools 34.0.0
+      - name: 准备 Android SDK
         run: |
-          yes | sdkmanager --licenses > /dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          SDK_ROOT="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          echo "SDK root: $SDK_ROOT"
+          echo "已装 platforms:"; ls "$SDK_ROOT/platforms" 2>/dev/null || true
+          echo "已装 build-tools:"; ls "$SDK_ROOT/build-tools" 2>/dev/null || true
+          if [ ! -d "$SDK_ROOT/platforms/android-34" ] || [ ! -d "$SDK_ROOT/build-tools/34.0.0" ]; then
+            SDKM=$(find "$SDK_ROOT/cmdline-tools" -maxdepth 3 -name sdkmanager -type f 2>/dev/null | head -1)
+            echo "sdkmanager: $SDKM"
+            yes | "$SDKM" --licenses > /dev/null 2>&1 || true
+            "$SDKM" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+          fi
+          ls "$SDK_ROOT/platforms/android-34" > /dev/null
 
       - name: 配置 Gradle 缓存
         uses: gradle/actions/setup-gradle@v4
