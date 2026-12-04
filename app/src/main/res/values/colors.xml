@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 旧名兼容（无入口的旧布局仍引用，指向新默认青绿色系） -->
+    <color name="bg">#F5F6F8</color>
+    <color name="card">#FFFFFF</color>
+    <color name="brand">#2FA48C</color>
+    <color name="brand_dark">#238571</color>
+    <color name="brand_soft">#E7F5F1</color>
+    <color name="text_primary">#1A1D21</color>
+    <color name="text_secondary">#59616C</color>
+    <color name="hint">#98A0AC</color>
+    <color name="stroke">#E7E9EE</color>
+    <color name="ok">#22A06B</color>
+    <color name="off">#CBD2DA</color>
+    <color name="white">#FFFFFF</color>
+
+    <!-- 浅色中性色 -->
+    <color name="light_bg">#F5F6F8</color>
+    <color name="light_card">#FFFFFF</color>
+    <color name="light_field">#ECEDF1</color>
+    <color name="light_brand">#2FA48C</color>
+    <color name="light_brand_dark">#238571</color>
+    <color name="light_brand_soft">#E7F5F1</color>
+    <color name="light_text_primary">#1A1D21</color>
+    <color name="light_text_secondary">#59616C</color>
+    <color name="light_hint">#98A0AC</color>
+    <color name="light_stroke">#E7E9EE</color>
+    <color name="light_ok">#22A06B</color>
+    <color name="light_off">#CBD2DA</color>
+    <color name="light_on_brand">#FFFFFF</color>
+
+    <!-- 深色中性色：带蓝灰的近黑，不是纯黑 -->
+    <color name="dark_bg">#0D0F13</color>
+    <color name="dark_card">#161920</color>
+    <color name="dark_field">#1D2128</color>
+    <color name="dark_brand">#7ED3BE</color>
+    <color name="dark_brand_dark">#5FBFA8</color>
+    <color name="dark_brand_soft">#1F332E</color>
+    <color name="dark_text_primary">#EBECF0</color>
+    <color name="dark_text_secondary">#98A0AB</color>
+    <color name="dark_hint">#656D79</color>
+    <color name="dark_stroke">#262B33</color>
+    <color name="dark_ok">#3ECF8E</color>
+    <color name="dark_off">#39404B</color>
+    <color name="dark_on_brand">#0A0C0F</color>
+
+    <!-- 底部导航底色 -->
+    <color name="light_nav">#FFFFFF</color>
+    <color name="dark_nav">#11141A</color>
+
+    <!-- 悬浮导航：半透明 + 高光边 + 选中色（ARGB） -->
+    <color name="light_nav_glass">#E6FFFFFF</color>
+    <color name="light_nav_edge">#80FFFFFF</color>
+    <color name="light_nav_pill">#292FA48C</color>
+    <color name="dark_nav_glass">#E0161920</color>
+    <color name="dark_nav_edge">#2EFFFFFF</color>
+    <color name="dark_nav_pill">#3D7ED3BE</color>
+
+    <!-- 青绿（默认） -->
+    <color name="light_teal">#2FA48C</color>
+    <color name="light_teal_dark">#238571</color>
+    <color name="light_teal_soft">#E7F5F1</color>
+    <color name="dark_teal">#7ED3BE</color>
+    <color name="dark_teal_dark">#5FBFA8</color>
+    <color name="dark_teal_soft">#1F332E</color>
+
+    <!-- 天蓝 -->
+    <color name="light_sky">#3D8FD1</color>
+    <color name="light_sky_dark">#2C72AB</color>
+    <color name="light_sky_soft">#E9F2FB</color>
+    <color name="dark_sky">#82B6E6</color>
+    <color name="dark_sky_dark">#649CD2</color>
+    <color name="dark_sky_soft">#1F2C39</color>
+
+    <!-- 靛蓝 -->
+    <color name="light_indigo">#5B73E8</color>
+    <color name="light_indigo_dark">#4458C2</color>
+    <color name="light_indigo_soft">#EBEEFD</color>
+    <color name="dark_indigo">#93A4F0</color>
+    <color name="dark_indigo_dark">#7688DC</color>
+    <color name="dark_indigo_soft">#252B45</color>
+
+    <!-- 紫罗兰 -->
+    <color name="light_violet">#8B6EE8</color>
+    <color name="light_violet_dark">#7255CB</color>
+    <color name="light_violet_soft">#F2ECFD</color>
+    <color name="dark_violet">#B39DF0</color>
+    <color name="dark_violet_dark">#9880DC</color>
+    <color name="dark_violet_soft">#302748</color>
+
+    <!-- 玫红 -->
+    <color name="light_rose">#E06398</color>
+    <color name="light_rose_dark">#C24B7E</color>
+    <color name="light_rose_soft">#FCEAF3</color>
+    <color name="dark_rose">#EC93BC</color>
+    <color name="dark_rose_dark">#D675A3</color>
+    <color name="dark_rose_soft">#3D2433</color>
+
+    <!-- 珊瑚 -->
+    <color name="light_coral">#E8705A</color>
+    <color name="light_coral_dark">#CA5742</color>
+    <color name="light_coral_soft">#FDECE8</color>
+    <color name="dark_coral">#F09683</color>
+    <color name="dark_coral_dark">#DC7863</color>
+    <color name="dark_coral_soft">#3D2722</color>
+
+    <!-- 琥珀 -->
+    <color name="light_amber">#D99A3E</color>
+    <color name="light_amber_dark">#BB802B</color>
+    <color name="light_amber_soft">#FBF1E0</color>
+    <color name="dark_amber">#E8BC74</color>
+    <color name="dark_amber_dark">#D2A258</color>
+    <color name="dark_amber_soft">#3A2F1E</color>
+
+    <!-- 石墨 -->
+    <color name="light_graphite">#6B7B8C</color>
+    <color name="light_graphite_dark">#536170</color>
+    <color name="light_graphite_soft">#EDF0F3</color>
+    <color name="dark_graphite">#9DAAB8</color>
+    <color name="dark_graphite_dark">#8391A0</color>
+    <color name="dark_graphite_soft">#282E36</color>
+</resources>

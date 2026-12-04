@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 电池：横置电池 + 正极 + 电量块 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M4.5,8.2 H18 V15.8 H4.5 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M18,10.4 H20.6 V13.6 H18 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M6.8,10.4 H11.6 V13.6 H6.8 Z"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.6" />
+</vector>

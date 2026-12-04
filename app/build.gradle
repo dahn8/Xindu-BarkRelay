@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 固定签名：从工程根目录的 keystore.properties 读取（该文件不入库）
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
+android {
+    namespace 'com.dahn.barkrelay'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.dahn.barkrelay'
+        minSdk 24
+        targetSdk 34
+        versionCode 39
+        versionName '3.10.0'
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            minifyEnabled false
+        }
+        release {
+            minifyEnabled false
+            // 有 keystore.properties 就用固定签名，保证以后各版能互相覆盖升级；没有则退回 debug 签名
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+}

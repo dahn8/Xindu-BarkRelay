@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+        界面语义色。浅色/深色两套主题各给一份值，布局和 drawable 只引用这些 attr，
+        这样切主题不用改任何布局代码。
+    -->
+    <attr name="colorBg" format="color" />
+    <attr name="colorCard" format="color" />
+    <attr name="colorField" format="color" />
+    <attr name="colorBrand" format="color" />
+    <attr name="colorBrandDark" format="color" />
+    <attr name="colorBrandSoft" format="color" />
+    <attr name="colorStroke" format="color" />
+    <attr name="colorOk" format="color" />
+    <attr name="colorOff" format="color" />
+    <attr name="colorOnBrand" format="color" />
+    <attr name="textPrimary" format="color" />
+    <attr name="textSecondary" format="color" />
+    <attr name="textHint" format="color" />
+    <attr name="colorNavBar" format="color" />
+
+    <!-- 液态玻璃导航：半透明底、高光边、选中药丸 -->
+    <attr name="navGlass" format="color" />
+    <attr name="navGlassEdge" format="color" />
+    <attr name="navPill" format="color" />
+
+</resources>

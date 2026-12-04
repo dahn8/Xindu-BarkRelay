@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 外链：方框 + 右上箭头，用于"打开系统应用设置" -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="20dp"
+    android:height="20dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M13.4,4.6 H19.4 V10.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M19.4,4.6 L11.4,12.6"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9" />
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M17,13.6 V19.4 H4.6 V7 H10.4"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="1.9" />
+</vector>

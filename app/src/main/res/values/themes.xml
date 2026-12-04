@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- 浅色主题（默认） -->
+    <style name="AppTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:colorPrimary">@color/light_brand</item>
+        <item name="android:colorAccent">@color/light_brand</item>
+        <item name="android:windowBackground">@color/light_bg</item>
+        <item name="android:statusBarColor">@color/light_bg</item>
+        <item name="android:navigationBarColor">@color/light_nav</item>
+        <item name="android:windowLightStatusBar">true</item>
+
+        <item name="colorBg">@color/light_bg</item>
+        <item name="colorCard">@color/light_card</item>
+        <item name="colorField">@color/light_field</item>
+        <item name="colorBrand">@color/light_brand</item>
+        <item name="colorBrandDark">@color/light_brand_dark</item>
+        <item name="colorBrandSoft">@color/light_brand_soft</item>
+        <item name="colorStroke">@color/light_stroke</item>
+        <item name="colorOk">@color/light_ok</item>
+        <item name="colorOff">@color/light_off</item>
+        <item name="colorOnBrand">@color/light_on_brand</item>
+        <item name="textPrimary">@color/light_text_primary</item>
+        <item name="textSecondary">@color/light_text_secondary</item>
+        <item name="textHint">@color/light_hint</item>
+        <item name="colorNavBar">@color/light_nav</item>
+        <item name="navGlass">@color/light_nav_glass</item>
+        <item name="navGlassEdge">@color/light_nav_edge</item>
+        <item name="navPill">@color/light_nav_pill</item>
+    </style>
+
+    <!-- 深色主题 -->
+    <style name="AppTheme.Dark" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/dark_brand</item>
+        <item name="android:colorAccent">@color/dark_brand</item>
+        <item name="android:windowBackground">@color/dark_bg</item>
+        <item name="android:statusBarColor">@color/dark_bg</item>
+        <item name="android:navigationBarColor">@color/dark_nav</item>
+        <item name="android:windowLightStatusBar">false</item>
+
+        <item name="colorBg">@color/dark_bg</item>
+        <item name="colorCard">@color/dark_card</item>
+        <item name="colorField">@color/dark_field</item>
+        <item name="colorBrand">@color/dark_brand</item>
+        <item name="colorBrandDark">@color/dark_brand_dark</item>
+        <item name="colorBrandSoft">@color/dark_brand_soft</item>
+        <item name="colorStroke">@color/dark_stroke</item>
+        <item name="colorOk">@color/dark_ok</item>
+        <item name="colorOff">@color/dark_off</item>
+        <item name="colorOnBrand">@color/dark_on_brand</item>
+        <item name="textPrimary">@color/dark_text_primary</item>
+        <item name="textSecondary">@color/dark_text_secondary</item>
+        <item name="textHint">@color/dark_hint</item>
+        <item name="colorNavBar">@color/dark_nav</item>
+        <item name="navGlass">@color/dark_nav_glass</item>
+        <item name="navGlassEdge">@color/dark_nav_edge</item>
+        <item name="navPill">@color/dark_nav_pill</item>
+    </style>
+
+    <!--
+        主题色的可选配色。每个 style 只在父主题之上覆盖主色相关的三项，
+        其它颜色沿用父主题，所以浅色/深色 × 四套配色只需要这几个短 style。
+    -->
+    <style name="AppTheme.Indigo" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_indigo</item>
+        <item name="android:colorAccent">@color/light_indigo</item>
+        <item name="colorBrand">@color/light_indigo</item>
+        <item name="colorBrandDark">@color/light_indigo_dark</item>
+        <item name="colorBrandSoft">@color/light_indigo_soft</item>
+    </style>
+
+    <style name="AppTheme.Violet" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_violet</item>
+        <item name="android:colorAccent">@color/light_violet</item>
+        <item name="colorBrand">@color/light_violet</item>
+        <item name="colorBrandDark">@color/light_violet_dark</item>
+        <item name="colorBrandSoft">@color/light_violet_soft</item>
+    </style>
+
+    <style name="AppTheme.Amber" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_amber</item>
+        <item name="android:colorAccent">@color/light_amber</item>
+        <item name="colorBrand">@color/light_amber</item>
+        <item name="colorBrandDark">@color/light_amber_dark</item>
+        <item name="colorBrandSoft">@color/light_amber_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Indigo" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_indigo</item>
+        <item name="android:colorAccent">@color/dark_indigo</item>
+        <item name="colorBrand">@color/dark_indigo</item>
+        <item name="colorBrandDark">@color/dark_indigo_dark</item>
+        <item name="colorBrandSoft">@color/dark_indigo_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Violet" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_violet</item>
+        <item name="android:colorAccent">@color/dark_violet</item>
+        <item name="colorBrand">@color/dark_violet</item>
+        <item name="colorBrandDark">@color/dark_violet_dark</item>
+        <item name="colorBrandSoft">@color/dark_violet_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Amber" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_amber</item>
+        <item name="android:colorAccent">@color/dark_amber</item>
+        <item name="colorBrand">@color/dark_amber</item>
+        <item name="colorBrandDark">@color/dark_amber_dark</item>
+        <item name="colorBrandSoft">@color/dark_amber_soft</item>
+    </style>
+
+    <style name="AppTheme.Sky" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_sky</item>
+        <item name="android:colorAccent">@color/light_sky</item>
+        <item name="colorBrand">@color/light_sky</item>
+        <item name="colorBrandDark">@color/light_sky_dark</item>
+        <item name="colorBrandSoft">@color/light_sky_soft</item>
+    </style>
+
+    <style name="AppTheme.Rose" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_rose</item>
+        <item name="android:colorAccent">@color/light_rose</item>
+        <item name="colorBrand">@color/light_rose</item>
+        <item name="colorBrandDark">@color/light_rose_dark</item>
+        <item name="colorBrandSoft">@color/light_rose_soft</item>
+    </style>
+
+    <style name="AppTheme.Coral" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_coral</item>
+        <item name="android:colorAccent">@color/light_coral</item>
+        <item name="colorBrand">@color/light_coral</item>
+        <item name="colorBrandDark">@color/light_coral_dark</item>
+        <item name="colorBrandSoft">@color/light_coral_soft</item>
+    </style>
+
+    <style name="AppTheme.Graphite" parent="AppTheme">
+        <item name="android:colorPrimary">@color/light_graphite</item>
+        <item name="android:colorAccent">@color/light_graphite</item>
+        <item name="colorBrand">@color/light_graphite</item>
+        <item name="colorBrandDark">@color/light_graphite_dark</item>
+        <item name="colorBrandSoft">@color/light_graphite_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Sky" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_sky</item>
+        <item name="android:colorAccent">@color/dark_sky</item>
+        <item name="colorBrand">@color/dark_sky</item>
+        <item name="colorBrandDark">@color/dark_sky_dark</item>
+        <item name="colorBrandSoft">@color/dark_sky_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Rose" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_rose</item>
+        <item name="android:colorAccent">@color/dark_rose</item>
+        <item name="colorBrand">@color/dark_rose</item>
+        <item name="colorBrandDark">@color/dark_rose_dark</item>
+        <item name="colorBrandSoft">@color/dark_rose_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Coral" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_coral</item>
+        <item name="android:colorAccent">@color/dark_coral</item>
+        <item name="colorBrand">@color/dark_coral</item>
+        <item name="colorBrandDark">@color/dark_coral_dark</item>
+        <item name="colorBrandSoft">@color/dark_coral_soft</item>
+    </style>
+
+    <style name="AppTheme.Dark.Graphite" parent="AppTheme.Dark">
+        <item name="android:colorPrimary">@color/dark_graphite</item>
+        <item name="android:colorAccent">@color/dark_graphite</item>
+        <item name="colorBrand">@color/dark_graphite</item>
+        <item name="colorBrandDark">@color/dark_graphite_dark</item>
+        <item name="colorBrandSoft">@color/dark_graphite_soft</item>
+    </style>
+
+</resources>

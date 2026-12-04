@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">信渡</string>
+    <string name="subtitle">短信与微信，渡到你的 iPhone</string>
+
+    <string name="section_status">运行状态</string>
+    <string name="perm_sms">短信权限</string>
+    <string name="perm_nls">通知使用权（微信）</string>
+    <string name="perm_battery">电池优化白名单</string>
+    <string name="action_grant">去授权</string>
+    <string name="action_open">去开启</string>
+    <string name="action_rebind">重新绑定</string>
+    <string name="action_set">去设置</string>
+
+    <string name="section_keepalive">后台保活</string>
+    <string name="label_service">常驻前台服务</string>
+    <string name="label_notif">通知权限（常驻通知）</string>
+    <string name="action_start">开启</string>
+    <string name="action_stop">停止</string>
+    <string name="keepalive_text">正在后台监听短信和微信消息</string>
+    <string name="note_keepalive">常驻服务会提升进程优先级，系统清理后台时更不容易被杀。国产 ROM 仍需在系统设置里允许「自启动」，并把后台运行设为「不受限制」。</string>
+    <string name="action_app_settings">打开系统应用设置</string>
+
+    <string name="section_bark">Bark 推送设置</string>
+    <string name="label_server">服务器地址</string>
+    <string name="label_key">Device Key</string>
+    <string name="label_group">分组（可选）</string>
+    <string name="hint_server">https://api.day.app</string>
+    <string name="hint_key">22 位字母数字，在 iPhone 的 Bark 首页复制</string>
+    <string name="hint_group">例如：手机转发</string>
+    <string name="note_server">用自建 Bark 服务时填自己的域名，结尾不要带斜杠</string>
+
+    <string name="section_switch">转发内容</string>
+    <string name="switch_sms">转发短信</string>
+    <string name="switch_wechat">转发微信消息</string>
+    <string name="note_wechat">微信只能读通知栏：手机亮屏且正停在该聊天、或通知被合并成「N 条新消息」时，内容可能不完整</string>
+
+    <string name="btn_test">发送测试推送</string>
+    <string name="btn_save">保存设置</string>
+
+    <string name="card_scope">转发范围</string>
+    <string name="card_bark">Bark 连接</string>
+    <string name="card_diag">测试与诊断</string>
+    <string name="row_sms_perm">短信权限</string>
+    <string name="row_nls">通知使用权</string>
+    <string name="row_battery">电池优化白名单</string>
+    <string name="row_service">常驻服务</string>
+    <string name="row_notif">常驻通知</string>
+    <string name="action_manage">管理</string>
+    <string name="action_config">配置</string>
+    <string name="state_on">运行中</string>
+    <string name="state_off">已停止</string>
+
+    <string name="apps_title">转发范围</string>
+    <string name="apps_hint">勾选需要转发通知的应用。列表中列出的是本机已安装的所有应用。</string>
+    <string name="apps_search_hint">搜索应用名或包名</string>
+    <string name="apps_sms_title">短信</string>
+    <string name="apps_sms_desc">系统「信息」应用收发的普通短信，走短信广播，与上面的应用通知是两条链路</string>
+    <string name="apps_count">已选 %1$d 个应用</string>
+
+    <string name="settings_title">Bark 连接</string>
+    <string name="settings_hint">Device Key 在 iPhone 的 Bark 首页那些示例链接里，是域名后面那一段。</string>
+
+    <string name="title_activity_apps">转发范围</string>
+    <string name="action_back">返回</string>
+
+    <string name="sms_debug_none">短信广播：从未收到（权限已给仍如此，说明被系统拦截，已自动改走「信息」通知）</string>
+    <string name="sms_debug_latest">短信广播：最近 %1$s 收到</string>
+    <string name="notify_src_latest">其他通知来源：%1$s（发短信后看这里，能找到「信息」的包名）</string>
+
+    <string name="footer_note">第一次使用：填好 Key → 授予短信权限 → 打开通知使用权 → 把本应用加入电池优化白名单。\n\n国产 ROM（小米 / 华为 / OPPO / vivo）还需要在系统设置里允许本应用自启动、并把后台运行设为「不受限制」，否则进程被清理后收不到消息。</string>
+
+    <!-- 底部导航 -->
+    <string name="tab_status">状态</string>
+    <string name="tab_scope">转发范围</string>
+    <string name="tab_connect">Bark 连接</string>
+    <string name="tab_settings">设置</string>
+
+    <!-- 设置页 -->
+    <string name="section_appearance">外观</string>
+    <string name="mode_light">浅色</string>
+    <string name="mode_dark">深色</string>
+    <string name="mode_system">跟随系统</string>
+    <string name="section_keepalive_hint">后台保活</string>
+    <string name="note_keepalive_short">常驻服务已在「状态」页管理。国产 ROM 还需允许自启动，并把后台运行设为「不受限制」。</string>
+    <string name="section_about">关于</string>
+    <string name="about_version">版本 %1$s</string>
+    <string name="about_desc">纯本地转发，零第三方库，没有统计与广告。消息只发往你填的那台 Bark 服务器。</string>
+    <string name="btn_battery">去设置电池优化</string>
+
+    <string name="privacy_title">用户协议与隐私保护</string>
+    <string name="privacy_subtitle">请阅读并同意以下条款，以便继续使用本应用</string>
+    <string name="privacy_body">欢迎使用「信渡」。本应用用于将您安卓设备上的短信及指定应用的通知，转发至您本人配置的 Bark 推送服务。在开始使用前，请您仔细阅读并充分理解以下内容：\n\n一、信息的收集与使用\n1. 短信内容：经您授予 RECEIVE_SMS 权限后，本应用仅在新短信到达时读取该条短信的发送方与正文，用于执行转发。本应用未申请 READ_SMS 权限，无法读取您的历史短信。\n2. 通知内容：经您开启系统「通知使用权」后，本应用读取通知的标题与正文，仅处理您在「转发范围」中主动勾选的应用，其余通知一律不予接收或处理。\n3. 应用信息：为供您选择转发范围，本应用在本地读取已安装应用的名称与图标，该信息不会上传。\n\n二、信息的传输与对外提供\n1. 上述短信与通知内容，通过加密的 HTTPS 连接直接发送至您本人填写的 Bark 服务器，再由该服务经 Apple 推送服务（APNs）投递至您的 iPhone。\n2. Bark 服务器由您自行选择与配置，是本应用之外唯一接收消息内容的一方；本应用不向任何其他第三方提供您的信息。\n\n三、信息的存储\n1. 消息正文不写入本地存储，仅在运行内存中临时保留用于重复消息识别，应用进程结束后即被清除。\n2. 本地仅保存服务器地址、Device Key、转发范围及界面偏好等配置，您可随时在应用内修改，或通过卸载清除。\n\n四、第三方与权限说明\n本应用不包含任何第三方 SDK，不进行广告投放、数据统计或用户行为分析，仅在您主动操作时发起网络请求。\n\n五、您的权利\n您可随时在系统设置中撤回短信、通知使用权等授权，或直接卸载本应用以停止全部信息处理。若您不同意本内容，本应用将无法提供服务并退出。\n\n点击「同意并继续」，即表示您已阅读、理解并同意上述全部内容。</string>
+    <string name="privacy_deny">不同意</string>
+    <string name="privacy_agree">同意并继续</string>
+    <string name="section_theme_color">主题色</string>
+    <string name="section_other">其他</string>
+    <string name="chevron">›</string>
+    <string name="back_label">‹</string>
+    <string name="section_terms">条款与清单</string>
+    <string name="row_agreement">用户服务协议</string>
+    <string name="row_privacy">隐私政策</string>
+    <string name="row_data_list">个人信息收集清单</string>
+    <string name="row_third_party">第三方信息共享清单</string>
+    <string name="row_open_source">开源许可</string>
+    <string name="other_hint_short">版本信息、协议与开源许可</string>
+    <string name="row_battery_title">电池优化白名单</string>
+    <string name="row_battery_desc">设为「不受限制」，后台才不容易被回收</string>
+    <string name="row_appsettings_title">系统应用设置</string>
+    <string name="row_appsettings_desc">权限、通知、电量都在系统页里</string>
+    <string name="row_hide_recents_title">隐藏最近任务</string>
+    <string name="row_hide_recents_desc">后台运行时从最近应用移除，只留通知中心，防止上滑误删</string>
+</resources>

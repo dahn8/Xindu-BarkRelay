@@ -1,0 +1,16 @@
+# 构建产物
+build/
+.gradle/
+/local.properties
+
+# 签名材料（绝不上传）
+/keystore.properties
+*.jks
+*.keystore
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+captures/
+.cxx/
