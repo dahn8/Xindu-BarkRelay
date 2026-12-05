@@ -13,10 +13,16 @@ public final class Config {
     public static final String SERVER_DEFAULT = "https://api.day.app";
     public static final String LEVEL_DEFAULT = "timeSensitive";
 
-    /** 已推送短信的保留时长。点亮屏幕后通知会被改写重发，需要比它更长的记忆。 */
-    private static final long DEDUP_BODY_WINDOW_MS = 10L * 60L * 1000L;
-    /** 同时记住最近几条短信正文，避免连续几条短信互相挤掉。 */
-    private static final int DEDUP_BODY_KEEP = 6;
+    /**
+     * 已推送短信的记忆时长。锁屏时「信息」只显示「1条新信息」这类占位，解锁后才把通知
+     * 改写成完整正文重新 post 一次，这中间可能隔几个小时（实测隔了 2 小时 49 分才解锁）。
+     * 窗口必须覆盖这个间隔，否则解锁后必然重复推送。
+     */
+    private static final long DEDUP_BODY_WINDOW_MS = 24L * 60L * 60L * 1000L;
+    /** 记住最近几条短信正文，避免连续几条短信互相挤掉。 */
+    private static final int DEDUP_BODY_KEEP = 20;
+    /** 去重记录的落盘 key，格式 `时间戳|归一化正文`，多条用换行分隔。 */
+    private static final String KEY_DEDUP_LOG = "dedup_log";
 
     /*
      * 下面这些是进程内缓存。通知每条都会回调，如果每次都去读/写 SharedPreferences，
@@ -27,8 +33,6 @@ public final class Config {
     private static volatile Boolean smsCache;
     /** 已上报过的通知来源包名，进程内同一个包名只落盘一次。 */
     private static final java.util.HashSet<String> REPORTED_SOURCES = new java.util.HashSet<>();
-    /** 已推送过的短信正文，只放内存。 */
-    private static final java.util.ArrayList<String> DEDUP_LOG = new java.util.ArrayList<>();
 
     private Config() {
     }
@@ -312,34 +316,53 @@ public final class Config {
             return false;
         }
         long now = System.currentTimeMillis();
-        synchronized (DEDUP_LOG) {
+        synchronized (LOCK) {
+            SharedPreferences p = prefs(ctx);
+            String raw = p.getString(KEY_DEDUP_LOG, "");
+            java.util.ArrayList<String> kept = new java.util.ArrayList<>();
             boolean hit = false;
-            java.util.Iterator<String> it = DEDUP_LOG.iterator();
-            while (it.hasNext()) {
-                String line = it.next();
-                int sep = line.indexOf('|');
-                long at;
-                try {
-                    at = Long.parseLong(line.substring(0, sep));
-                } catch (Exception e) {
-                    it.remove();
-                    continue;
-                }
-                if (now - at > DEDUP_BODY_WINDOW_MS) {
-                    it.remove();
-                    continue;
-                }
-                if (!hit && similar(line.substring(sep + 1), key)) {
-                    hit = true;
+            if (raw != null && !raw.isEmpty()) {
+                for (String line : raw.split("\n")) {
+                    if (line.isEmpty()) {
+                        continue;
+                    }
+                    int sep = line.indexOf('|');
+                    if (sep <= 0) {
+                        continue;
+                    }
+                    long at;
+                    try {
+                        at = Long.parseLong(line.substring(0, sep));
+                    } catch (Exception e) {
+                        continue;
+                    }
+                    // 过期的、以及时间戳在未来的（用户把系统时间往回拨过）都清掉
+                    if (now - at > DEDUP_BODY_WINDOW_MS || now < at) {
+                        continue;
+                    }
+                    if (!hit && similar(line.substring(sep + 1), key)) {
+                        hit = true;
+                    }
+                    kept.add(line);
                 }
             }
-            if (!hit) {
-                DEDUP_LOG.add(now + "|" + key);
-                while (DEDUP_LOG.size() > DEDUP_BODY_KEEP) {
-                    DEDUP_LOG.remove(0);
-                }
+            if (hit) {
+                return true;
             }
-            return hit;
+            kept.add(now + "|" + key);
+            while (kept.size() > DEDUP_BODY_KEEP) {
+                kept.remove(0);
+            }
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < kept.size(); i++) {
+                if (i > 0) {
+                    sb.append('\n');
+                }
+                sb.append(kept.get(i));
+            }
+            // 用 commit 而不是 apply：广播与通知两条链路可能前后脚进来，写入必须立刻对下一次读可见
+            p.edit().putString(KEY_DEDUP_LOG, sb.toString()).commit();
+            return false;
         }
     }
 
